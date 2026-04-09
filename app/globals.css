@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Radius (from blueprint: 1.25rem) */
+    --radius: 1.25rem;
+
+    /* Palette (HSL derived from blueprint hex) */
+    --background: 220 19% 5%; /* #0B0D10 */
+    --foreground: 40 33% 94%; /* #F5F2EA */
+
+    --card: 218 29% 8%; /* #0F141C */
+    --border: 215 23% 21%; /* #2A3442 */
+    --ring: 44 66% 50%; /* #D4A72C */
+
+    --primary: 44 66% 50%; /* #D4A72C */
+    --primary-foreground: 220 19% 5%; /* #0B0D10 */
+
+    --secondary: 215 28% 17%; /* #1F2937 */
+    --secondary-foreground: 40 33% 94%; /* #F5F2EA */
+
+    --accent: 352 61% 56%; /* #D1495B */
+
+    --muted: 218 24% 10%; /* #131820 */
+    --muted-foreground: 216 18% 76%; /* #B9C2CF */
+  }
+
+  /* Blueprint themeMode: dark (default to dark variables) */
+  .dark {
+    --background: 220 19% 5%;
+    --foreground: 40 33% 94%;
+
+    --card: 218 29% 8%;
+    --border: 215 23% 21%;
+    --ring: 44 66% 50%;
+
+    --primary: 44 66% 50%;
+    --primary-foreground: 220 19% 5%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 40 33% 94%;
+
+    --accent: 352 61% 56%;
+
+    --muted: 218 24% 10%;
+    --muted-foreground: 216 18% 76%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
