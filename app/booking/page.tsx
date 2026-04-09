@@ -1,171 +1,151 @@
+import Link from 'next/link'
 import { ContactForm } from '@/components/blocks/ContactForm'
 import { FAQAccordion } from '@/components/blocks/FAQAccordion'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { CTAVortex } from '@/components/blocks/CTAVortex'
+import { BentoGrid, BentoGridItem } from '@/components/ui/effects/BentoGrid'
 
 export default function BookingPage() {
   return (
     <div>
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">Book your chair.</h1>
-            <p className="mt-4 text-muted-foreground">
-              Request a time window—our team confirms quickly. No accounts, no friction. If you’re
-              booking color, we may confirm with a quick consult first.
+      <section className="py-16 md:py-24 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <p className="text-sm text-muted-foreground">Booking</p>
+            <h1 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Book your appointment in under a minute.
+            </h1>
+            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+              Choose service, barber, and time. Add notes for your goal—fade height, length on top, beard
+              shape, or color tone. This is a request form; we confirm by text or email so timing stays
+              realistic and on schedule.
             </p>
-
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a
+              <Link
                 href="#booking-form"
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3 text-primary-foreground font-medium"
+                className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-5 py-3 text-sm font-medium"
               >
                 Start Booking
-              </a>
-              <a
-                href="/services#pricing"
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-foreground font-medium"
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-5 py-3 text-sm font-medium text-foreground"
               >
                 View Pricing
-              </a>
+              </Link>
             </div>
+
+            <div className="mt-10 rounded-3xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
+              <h2 className="text-base font-semibold text-foreground">Shop hours & location</h2>
+              <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+                <p>
+                  <span className="text-foreground font-medium">Address:</span> 112 Ironvale Ave, Suite B,
+                  Your City, ST 00000
+                </p>
+                <p>
+                  <span className="text-foreground font-medium">Hours:</span> Mon–Fri 10am–7pm • Sat 9am–6pm
+                  • Sun Closed
+                </p>
+                <p>
+                  <span className="text-foreground font-medium">Phone:</span> (555) 019-2044
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  If you’re running late, call as soon as you can. We’ll do our best to accommodate while
+                  respecting the next client’s time.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="booking-form" className="scroll-mt-28">
+            <ContactForm
+              headline="Booking request"
+              subheadline="Client-side form only. We’ll confirm by text or email."
+              contactInfo={[
+                { label: 'Text/Call', value: '(555) 019-2044' },
+                { label: 'Address', value: '112 Ironvale Ave, Suite B' },
+                { label: 'Hours', value: 'Mon–Fri 10–7 • Sat 9–6' },
+              ]}
+            />
+            <p className="mt-4 text-xs text-muted-foreground">
+              Tip: Add a reference photo link in “Notes” or include it in your message so we can match the
+              vibe quickly.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="booking-form" className="py-20 md:py-28 px-4 md:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          <ContactForm
-            headline="Booking request"
-            subheadline="Client-side form submission (no database). We’ll confirm by email or text during business hours."
-            contactInfo={[
-              { label: 'Hours', value: 'Mon–Fri 10–7 • Sat 10–6 • Sun 11–4' },
-              { label: 'Phone', value: '(555) 012-0199 (example number)' },
-              { label: 'Email', value: 'hello@ironandink.barber (example email)' },
-            ]}
-          />
-
-          <aside className="space-y-6">
-            <div className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
-              <h3 className="text-lg font-semibold text-foreground">What happens next</h3>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground list-disc pl-5">
-                <li>We review your service + preferred time windows</li>
-                <li>We confirm by text/email with a specific time</li>
-                <li>You can add-to-calendar after confirmation</li>
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
-              <h3 className="text-lg font-semibold text-foreground">Before you arrive</h3>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground list-disc pl-5">
-                <li>Bring 1–2 reference photos (optional)</li>
-                <li>Avoid heavy oils before a shave</li>
-                <li>Arrive 5 minutes early for consultation</li>
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
-              <h3 className="text-lg font-semibold text-foreground">Tip for faster confirmation</h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Include at least two time windows (for example: “Thu 4–7pm, Fri 10am–1pm”) and note
-                your preferred barber if you have one. The more flexible the windows, the quicker we
-                can lock your chair.
-              </p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28 px-4 md:px-8">
+      <section id="policies" className="py-16 md:py-24 px-4 md:px-8 bg-muted scroll-mt-28">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+            <p className="text-sm text-muted-foreground">Policies</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-foreground">
               Policies that keep things smooth
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              Clear expectations so we can focus on the craft—and keep everyone’s schedule on time.
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Clear, fair, and designed to respect everyone’s time. Our goal is a calm shop with on-time
+              starts—these policies help us keep it that way.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: '12-hour cancellation',
-                description: 'Cancel early so another client can take the slot.',
-              },
-              {
-                title: 'Late arrivals',
-                description:
-                  'We may need to shorten services to respect the next booking. Message us if you’re running behind.',
-              },
-              {
-                title: 'Color consults',
-                description:
-                  'Color services may require a quick consult before confirmation to align on tone and timing.',
-              },
-              {
-                title: 'Skin sensitivity',
-                description:
-                  'Tell us about irritation history so we adjust products and technique—especially for shaves.',
-              },
-            ].map((p) => (
-              <div
-                key={p.title}
-                className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{p.description}</p>
-              </div>
-            ))}
+          <div className="mt-10">
+            <BentoGrid>
+              <BentoGridItem
+                title="Late arrivals"
+                description="A 10-minute grace window. After that, we may need to shorten the service or reschedule to stay fair to the next client."
+              />
+              <BentoGridItem
+                title="Cancellations"
+                description="Please cancel 12+ hours ahead so we can offer the slot to someone else and keep the schedule moving."
+              />
+              <BentoGridItem
+                title="Color consults"
+                description="For big changes, we confirm tone and timing before your session. This prevents rushed work and protects hair health."
+              />
+              <BentoGridItem
+                title="Skin sensitivity"
+                description="Tell us about irritation or allergies—especially before shaves—so we can adjust prep and products."
+              />
+            </BentoGrid>
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <FAQAccordion
-            headline="Booking FAQ"
-            subheadline="Fast answers for common booking questions."
+            headline="Booking questions"
+            subheadline="Everything you need before you arrive."
             items={[
               {
-                question: 'Do I pay online?',
+                question: 'Is this an instant confirmation?',
                 answer:
-                  'Payment is handled in-shop. Your booking request reserves a time pending confirmation.',
+                  'This form sends a request. We confirm by text/email with the final time and barber so we can keep services on schedule.',
               },
               {
-                question: 'Can I request the same cut as last time?',
+                question: 'Can I change my service when I arrive?',
                 answer:
-                  'Yes—add a note and we’ll reference your previous cut details to keep things consistent.',
+                  'Often yes, if time allows. If you’re unsure, book a Signature Cut and add notes—then we’ll tailor the details during your consult.',
               },
               {
-                question: 'Do you do kids’ cuts?',
-                answer:
-                  'We do, depending on the child’s comfort level. Add a note with age and any sensitivities and we’ll confirm.',
+                question: 'Do you accept card and cash?',
+                answer: 'Yes—both accepted. Tips are appreciated but never expected.',
               },
               {
-                question: 'Can I book a group?',
+                question: 'What if I’m not sure which barber to pick?',
                 answer:
-                  'Yes—use the notes field with names and services, and we’ll coordinate timing across chairs.',
+                  'Choose “No preference” and describe your goal. We’ll match you based on specialty and availability.',
               },
             ]}
           />
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <CTASparkles
-            headline="Want the quickest option?"
-            description="Book “Signature” and we’ll tailor it in the chair."
-            ctaLabel="Book Signature"
-            ctaHref="/booking?service=signature"
-          />
-          <div className="mt-6 text-center">
-            <a className="text-sm text-muted-foreground underline underline-offset-4" href="/contact">
-              Contact the shop
-            </a>
-          </div>
-        </div>
-      </section>
+      <CTAVortex
+        headline="Walk in sharp. Leave sharper."
+        description="Your next cut is one request away."
+        ctaLabel="Send Request"
+        ctaHref="#booking-form"
+      />
     </div>
   )
 }

@@ -1,133 +1,130 @@
+import Link from 'next/link'
 import { ContactForm } from '@/components/blocks/ContactForm'
 import { FAQAccordion } from '@/components/blocks/FAQAccordion'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { CTAVortex } from '@/components/blocks/CTAVortex'
+import { BentoGrid, BentoGridItem } from '@/components/ui/effects/BentoGrid'
 
 export default function ContactPage() {
   return (
     <div>
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-              Questions? We’re easy to reach.
+      <section className="py-16 md:py-24 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <p className="text-sm text-muted-foreground">Contact</p>
+            <h1 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Questions, special requests, or group bookings?
             </h1>
-            <p className="mt-4 text-muted-foreground">
-              Ask about services, availability, or color consults. For bookings, use the booking
-              form for fastest confirmation—especially if you can include two time windows.
+            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+              Send a message and we’ll get back quickly. For appointments, use Booking to lock a time—then
+              we’ll confirm the details by text or email.
             </p>
-
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a
+              <Link
                 href="/booking"
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3 text-primary-foreground font-medium"
+                className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-5 py-3 text-sm font-medium"
               >
                 Go to Booking
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/services"
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-foreground font-medium"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-5 py-3 text-sm font-medium text-foreground"
               >
-                View Services
-              </a>
+                Services & Pricing
+              </Link>
+            </div>
+
+            <div className="mt-10 rounded-3xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
+              <h2 className="text-base font-semibold text-foreground">What to message us about</h2>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <li>• Group / wedding bookings (date + headcount + time window)</li>
+                <li>• Color questions and consult requests</li>
+                <li>• Accessibility needs or skin sensitivities</li>
+                <li>• Gift cards (digital)</li>
+              </ul>
             </div>
           </div>
+
+          <div>
+            <ContactForm
+              headline="Send a message"
+              subheadline="Client-side form only. We reply by email."
+              contactInfo={[
+                { label: 'Email', value: 'hello@ironvalebarbers.example' },
+                { label: 'Phone', value: '(555) 019-2044' },
+                { label: 'Address', value: '112 Ironvale Ave, Suite B' },
+              ]}
+            />
+            <p className="mt-4 text-xs text-muted-foreground">
+              For the fastest appointment response, submit a booking request instead of a general message.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto">
-          <ContactForm
-            headline="Send a message"
-            subheadline="Client-side contact form (no database). We respond during business hours."
-            contactInfo={[
-              { label: 'Hours', value: 'Mon–Fri 10–7 • Sat 10–6 • Sun 11–4' },
-              { label: 'Location', value: '123 Steel Street, Suite B (example address)' },
-              { label: 'Phone', value: '(555) 012-0199 (example number)' },
-              { label: 'Email', value: 'hello@ironandink.barber (example email)' },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section id="details" className="py-20 md:py-28 px-4 md:px-8">
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Shop details</h2>
-            <p className="mt-3 text-muted-foreground">
-              Everything you need before you stop by—hours, location, and the best way to get a fast
-              response.
+            <p className="text-sm text-muted-foreground">Shop details</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              Everything you need to find us and plan your visit.
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              We’re easy to reach, easy to park near, and built for on-time appointments. If you’re coming
+              for a shave or color, mention sensitivities or goals in advance so we can prep properly.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: 'Hours', description: 'Mon–Fri 10–7 • Sat 10–6 • Sun 11–4' },
-              { title: 'Location', description: '123 Steel Street, Suite B (example address)' },
-              { title: 'Phone', description: '(555) 012-0199 (example number)' },
-              { title: 'Email', description: 'hello@ironandink.barber (example email)' },
-            ].map((d) => (
-              <div
-                key={d.title}
-                className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="text-lg font-semibold text-foreground">{d.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{d.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-            <h3 className="text-xl font-semibold text-foreground">Best way to book</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              For the fastest confirmation, use the Booking page and include two time windows. If
-              you’re asking about color, include a quick note about current color history and your
-              goal (gray blending, tone shift, or refresh).
-            </p>
+          <div className="mt-10">
+            <BentoGrid>
+              <BentoGridItem
+                title="Address"
+                description={'112 Ironvale Ave, Suite B\nYour City, ST 00000'}
+              />
+              <BentoGridItem
+                title="Hours"
+                description={'Mon–Fri: 10am–7pm\nSat: 9am–6pm\nSun: Closed'}
+              />
+              <BentoGridItem title="Phone" description="(555) 019-2044" />
+              <BentoGridItem
+                title="Parking"
+                description="Street parking + paid lot behind the building."
+              />
+            </BentoGrid>
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <FAQAccordion
             headline="Quick answers"
-            subheadline="A few common questions before you reach out."
+            subheadline="Common contact questions."
             items={[
               {
-                question: 'Do you offer consultations?',
+                question: 'Do you do group or wedding bookings?',
                 answer:
-                  'Yes. Color services require a consult; hair/beard consults happen at the start of your appointment so we align on shape and maintenance.',
+                  'Yes. Send your date, headcount, and preferred time window and we’ll propose a plan.',
               },
               {
-                question: 'Is parking available?',
+                question: 'Can I request a specific style?',
                 answer:
-                  'Street parking is available nearby (varies by time). Arrive a few minutes early if you’re coming during peak hours.',
+                  'Absolutely—share a reference photo link and we’ll adapt it to your hair and maintenance level.',
               },
               {
-                question: 'Do you sell products?',
-                answer:
-                  'Yes—select styling and beard products are available in-shop. We’ll recommend what fits your hair type and desired finish (matte vs. natural shine).',
+                question: 'Do you offer gift cards?',
+                answer: 'Yes—digital gift cards are available by request.',
               },
             ]}
           />
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <CTASparkles
-            headline="Want the fastest confirmation?"
-            description="Use the booking request form and include two time windows."
-            ctaLabel="Book a Chair"
-            ctaHref="/booking#booking-form"
-          />
-          <div className="mt-6 text-center">
-            <a className="text-sm text-muted-foreground underline underline-offset-4" href="/team">
-              See the team
-            </a>
-          </div>
-        </div>
-      </section>
+      <CTAVortex
+        headline="Want the fastest response?"
+        description="Use Booking for appointments—Contact for everything else."
+        ctaLabel="Book Now"
+        ctaHref="/booking"
+      />
     </div>
   )
 }

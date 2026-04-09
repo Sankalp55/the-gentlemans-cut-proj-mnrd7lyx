@@ -1,257 +1,250 @@
-import { HeroWaves } from '@/components/blocks/HeroWaves'
+import { HeroLamp } from '@/components/blocks/HeroLamp'
 import { LogoCloud } from '@/components/blocks/LogoCloud'
 import { FeaturesCards3D } from '@/components/blocks/FeaturesCards3D'
 import { StickyScroll as StickyScrollReveal } from '@/components/ui/effects/StickyScrollReveal'
-import { InfiniteMovingCards } from '@/components/ui/effects/InfiniteMovingCards'
+import { PricingTable } from '@/components/blocks/PricingTable'
+import { TestimonialsAnimated } from '@/components/blocks/TestimonialsAnimated'
 import { FAQAccordion } from '@/components/blocks/FAQAccordion'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { CTAVortex } from '@/components/blocks/CTAVortex'
 
 export default function HomePage() {
   return (
     <div>
-      <HeroWaves
-        badge="Premium barbershop • Dark lounge energy"
-        headline="A modern barbershop built like a ritual."
-        subheadline="Cuts, fades, shaves, and scalp care—executed with surgical precision. Dark lounge energy. Clean results. Zero shortcuts."
-        primaryCta={{ label: 'Book a Chair', href: '/booking' }}
+      <HeroLamp
+        headline="A dark, modern barbershop built on ritual and precision."
+        subheadline="Cuts, shaves, color, and scalp care—crafted with discipline. Book in seconds. Walk out sharp."
+        primaryCta={{ label: 'Book an Appointment', href: '/booking' }}
         secondaryCta={{ label: 'View Services & Pricing', href: '/services' }}
       />
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {[
-              { label: 'Walk-ins', value: 'Limited' },
-              { label: 'Avg. service time', value: '30–60 min' },
-              { label: 'Signature finish', value: 'Hot towel + tonic' },
-            ].map((h) => (
-              <div
-                key={h.label}
-                className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm"
-              >
-                <p className="text-sm text-muted-foreground">{h.label}</p>
-                <p className="mt-2 text-2xl font-semibold text-foreground">{h.value}</p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  We keep the schedule realistic so detail work doesn’t get rushed—especially on fades,
-                  beard mapping, and straight-razor finishes.
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <LogoCloud
-            headline="Trusted by locals who care about details."
+            headline="Trusted by locals, recommended by professionals."
             logos={[
-              { name: 'City Style Guide', imageUrl: '/images/logos/city-style-guide.svg' },
-              { name: 'The Daily Ledger', imageUrl: '/images/logos/daily-ledger.svg' },
-              { name: 'Northside Weekly', imageUrl: '/images/logos/northside-weekly.svg' },
-              { name: 'Grooming Index', imageUrl: '/images/logos/grooming-index.svg' },
-              { name: 'Black Apron Society', imageUrl: '/images/logos/black-apron-society.svg' },
+              { name: 'CITY WEEKENDER', imageUrl: '/images/logos/city-weekender.svg' },
+              { name: 'GROOMING GUILD', imageUrl: '/images/logos/grooming-guild.svg' },
+              { name: 'THE DAILY EDIT', imageUrl: '/images/logos/the-daily-edit.svg' },
+              { name: 'URBAN STYLE MAP', imageUrl: '/images/logos/urban-style-map.svg' },
+              { name: 'LOCAL LEGENDS', imageUrl: '/images/logos/local-legends.svg' },
+              { name: 'THE CHAIR REPORT', imageUrl: '/images/logos/the-chair-report.svg' },
             ]}
           />
-          <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
-            Whether you’re a monthly regular or you’re fixing a cut that didn’t land elsewhere, our
-            approach is the same: consult fast, cut clean, and finish in a way that grows out sharp.
+          <p className="mt-6 text-sm md:text-base text-muted-foreground max-w-3xl">
+            We’re proud to be a neighborhood shop with a premium standard. Whether you’re coming in for a
+            weekly taper, a full ritual cut, or a clean straight-razor finish, our goal is the same: a
+            predictable, high-quality experience you can trust.
           </p>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
         <div className="max-w-7xl mx-auto">
           <FeaturesCards3D
-            badge="Craft, not commodity"
-            headline="Every appointment is built to hold up."
-            subheadline="Consultation, clean technique, and a finish that looks intentional in any light—day one through week three."
+            badge="The Ironvale Standard"
+            headline="What makes Ironvale different"
+            subheadline="A premium experience without the pretension—just craft, comfort, and consistency."
             features={[
               {
                 title: 'Consult-first approach',
                 description:
-                  'Face shape, growth patterns, and lifestyle guide the cut—then we lock the plan before the first snip.',
+                  'We map face shape, growth patterns, and lifestyle before the first snip—so the cut looks right in the chair and at week four.',
               },
               {
-                title: 'Fade architecture',
+                title: 'Ritual hot towel finish',
                 description:
-                  'Crisp transitions and controlled weight lines for a silhouette that reads sharp from every angle.',
+                  'Steam towel, essential oil option, and a clean neckline every time. It’s the reset that makes the whole service feel complete.',
               },
               {
-                title: 'Beard mapping',
+                title: 'Scalp & hair health',
                 description:
-                  'Neckline, cheek line, and density balancing—no harsh edges, no patchy surprises.',
+                  'Treatments that reduce buildup, calm irritation, and support healthy growth—without overpromising or pushing products.',
               },
               {
-                title: 'Hot towel ritual',
+                title: 'Color done right',
                 description:
-                  'Steam, towel, and glide—softens hair and calms skin before the blade touches down.',
+                  'Natural blends, gray coverage, and tone correction with low-damage techniques and honest expectations.',
               },
               {
-                title: 'Scalp health',
+                title: 'Beard architecture',
                 description:
-                  'Detox, massage, and targeted treatments to reduce buildup and improve comfort.',
+                  'Shape, density balancing, and line work that photographs clean while still growing out naturally.',
               },
               {
-                title: 'Clean tools, always',
+                title: 'On-time, no chaos',
                 description:
-                  'Sanitized stations, fresh blades, and hygienic workflow—non-negotiable.',
+                  'Tight scheduling, quick check-in, and clear service timing—so you can plan your day around your appointment.',
               },
             ]}
           />
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              A smoother booking flow—without the noise.
-            </h2>
-            <p className="mt-3 max-w-3xl text-muted-foreground">
-              Request a time window, tell us what you’re after, and we confirm quickly. No accounts.
-              No back-and-forth threads. Just a clean handoff from request → confirmation.
-            </p>
-          </div>
-
           <StickyScrollReveal
             content={[
               {
-                title: 'Choose your service',
+                title: '1. Quick booking',
                 description:
-                  'Pick haircut, beard, shave, color, styling, or scalp treatment—then add upgrades if you want the extra detail work.',
+                  'Choose a service, barber, and time. You’ll get an instant request receipt and a quick confirmation by text or email.',
               },
               {
-                title: 'Select a barber (optional)',
+                title: '2. Consult + plan',
                 description:
-                  'Match by specialty: fades, classic scissor work, beard mastery, or color. Or choose “No preference” and we’ll place you.',
+                  'We align on length, shape, and maintenance. Bring a reference photo—or just describe the vibe. We’ll translate it into a cut that fits your hairline and routine.',
               },
               {
-                title: 'Request a time',
+                title: '3. Craft session',
                 description:
-                  'Submit two or three time windows that work. We confirm by text/email during business hours.',
+                  'Precision cutting, detailing, and optional hot towel ritual. We move deliberately: clean sections, controlled blending, and multiple detail checks.',
               },
               {
-                title: 'Get confirmation',
+                title: '4. Style + product match',
                 description:
-                  'You’ll receive a confirmation message with the details. Add-to-calendar links are optional after confirmation.',
+                  'We teach your finish—blow-dry direction, product amount, and technique—so it looks as good at home as it did leaving the shop.',
+              },
+              {
+                title: '5. Aftercare notes',
+                description:
+                  'Simple, realistic routine suggestions to keep the cut sharp longer, plus timing guidance for your next visit.',
               },
             ]}
           />
-
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {['Google Calendar', 'Apple Calendar (ICS)', 'SMS Confirmation', 'Email Confirmation'].map(
-              (b) => (
-                <div
-                  key={b}
-                  className="rounded-xl border border-border bg-card/80 backdrop-blur p-4 text-sm text-foreground shadow-sm"
-                >
-                  {b}
-                  <div className="mt-2 text-xs text-muted-foreground">
-                    Simple, manual-friendly confirmations—built for real shops, not bloated portals.
-                  </div>
-                </div>
-              )
-            )}
-          </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              The kind of feedback you earn.
-            </h2>
-            <p className="mt-3 max-w-3xl text-muted-foreground">
-              Regulars come back for consistency: sharp lines, calm skin, and a cut that still looks
-              right when the week gets busy.
-            </p>
-          </div>
-
-          <InfiniteMovingCards
-            direction="left"
-            speed="normal"
-            items={[
+          <PricingTable
+            headline="Core services"
+            subheadline="Choose your level: essential, signature, or ritual."
+            tiers={[
               {
-                quote:
-                  'Best fade I’ve had in years—clean lines, smooth blend, and it still looks sharp weeks later.',
-                name: 'Marcus R.',
-                title: 'Client • Skin fade + lineup',
+                name: 'Essential Cut',
+                price: '$45',
+                period: 'per visit',
+                features: [
+                  'Consult & style plan',
+                  'Precision cut + neckline cleanup',
+                  'Blow-dry & finish',
+                  '15-min buffer for on-time service',
+                ],
+                ctaLabel: 'Book Essential',
+                ctaHref: '/booking?service=essential-cut',
               },
               {
-                quote:
-                  'The hot towel shave is next-level. Calm skin, no irritation, and the finish is unreal.',
-                name: 'Evan S.',
-                title: 'Client • Hot towel shave',
+                name: 'Signature Cut',
+                price: '$60',
+                period: 'per visit',
+                features: [
+                  'Everything in Essential',
+                  'Enhanced blending & texture',
+                  'Eyebrow tidy (optional)',
+                  'Product match + styling tips',
+                ],
+                ctaLabel: 'Book Signature',
+                ctaHref: '/booking?service=signature-cut',
+                highlighted: true,
               },
               {
-                quote:
-                  'They actually listen. Consultation was quick but thorough, and the cut fits my head shape perfectly.',
-                name: 'Dylan K.',
-                title: 'Client • Scissor cut',
-              },
-              {
-                quote:
-                  'Beard shaping is surgical. Clean cheeks, natural neckline, and it grows out nicely.',
-                name: 'Andre T.',
-                title: 'Client • Beard grooming',
+                name: 'Ritual Cut',
+                price: '$75',
+                period: 'per visit',
+                features: [
+                  'Everything in Signature',
+                  'Hot towel ritual',
+                  'Neck shave with soothing balm',
+                  'Longer consult for shape planning',
+                ],
+                ctaLabel: 'Book Ritual',
+                ctaHref: '/booking?service=ritual-cut',
               },
             ]}
           />
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
+          <TestimonialsAnimated
+            headline="Clients who keep coming back"
+            subheadline="Consistency is the real luxury."
+            testimonials={[
+              {
+                quote:
+                  'Best fade I’ve had in years—clean lines, no rush, and it grows out perfectly. The consult made a bigger difference than I expected.',
+                name: 'Marcus T.',
+                role: 'Signature Cut',
+                company: 'Regular client',
+                imageUrl: '/images/testimonials/marcus.jpg',
+              },
+              {
+                quote:
+                  'The hot towel shave is a full reset. Smooth finish and zero irritation. They took prep seriously and it shows.',
+                name: 'Eli R.',
+                role: 'Hot Towel Shave',
+                company: 'First visit',
+                imageUrl: '/images/testimonials/eli.jpg',
+              },
+              {
+                quote:
+                  'They nailed my gray blend—looks natural, not dyed. I left with a plan for maintenance instead of a sales pitch.',
+                name: 'Damon K.',
+                role: 'Hair Coloring',
+                company: 'Color client',
+                imageUrl: '/images/testimonials/damon.jpg',
+              },
+              {
+                quote:
+                  'Beard shaping finally fits my face. Sharp but not overdone, and the line work still looks clean a week later.',
+                name: 'Noah S.',
+                role: 'Beard Grooming',
+                company: 'Monthly client',
+                imageUrl: '/images/testimonials/noah.jpg',
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
         <div className="max-w-7xl mx-auto">
           <FAQAccordion
-            headline="Questions, answered straight."
-            subheadline="Policies, prep, and what to expect when you sit in the chair."
+            headline="Service questions"
+            subheadline="Quick answers before you book."
             items={[
               {
                 question: 'Do you take walk-ins?',
                 answer:
-                  'Limited walk-ins are available depending on the day and staffing. Booking ahead is the best way to lock your time—especially for fades, shaves, and color consults.',
+                  'Limited walk-ins are possible, but booking is recommended to guarantee a time and barber—especially evenings and Saturdays.',
               },
               {
-                question: 'How should I prep for a haircut or shave?',
+                question: 'How should I prepare for a color service?',
                 answer:
-                  'Arrive with clean hair if possible. For shaves, avoid heavy oils or thick balms right before your appointment so the towel and lather can do their job.',
+                  'Arrive with clean, dry hair when possible. For major changes, book a consult first so we can match tone, timing, and expectations.',
               },
               {
-                question: 'What if I’m not sure what style I want?',
+                question: 'What’s included in a hot towel shave?',
                 answer:
-                  'Bring 1–2 reference photos. We’ll recommend a shape that fits your growth pattern, hair density, and maintenance preference (weekly touch-ups vs. longer grow-out).',
+                  'Hot towel prep, straight-razor shave, soothing balm, and post-shave care guidance. Please mention sensitivities or irritation in your notes.',
               },
               {
-                question: 'Do you offer beard and haircut combos?',
+                question: 'Can I combine beard grooming with a haircut?',
                 answer:
-                  'Yes—combo services are available on the Services page and can be selected during booking. They’re designed to balance head shape and beard density together.',
-              },
-              {
-                question: 'What’s your cancellation policy?',
-                answer:
-                  'Please cancel at least 12 hours in advance so we can offer the slot to another client. If you’re running late, message us—sometimes we can adjust the service.',
+                  'Yes—select a haircut and add beard grooming in booking, or request it in chair if time allows. We’ll always confirm timing before we start.',
               },
             ]}
           />
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <CTASparkles
-            headline="Ready for a cut that actually holds up?"
-            description="Book your chair and walk out dialed-in—every detail, finished."
-            ctaLabel="Book Now"
-            ctaHref="/booking"
-          />
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Prefer to choose your hands first? Meet the barbers on the Team page, then book with a
-            specialty in mind.
-          </p>
-        </div>
-      </section>
+      <CTAVortex
+        headline="Ready to look sharper this week?"
+        description="Book now—choose your barber, lock your time, and walk in confident."
+        ctaLabel="Book Now"
+        ctaHref="/booking"
+      />
     </div>
   )
 }

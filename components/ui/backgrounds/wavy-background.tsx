@@ -1,49 +1,124 @@
 "use client";
+import { cn } from "@/lib/utils";
+import React, { useEffect, useRef, useState } from "react";
+import { createNoise3D } from "simplex-noise";
 
-import * as React from "react";
-
-type WavyBackgroundProps = React.PropsWithChildren<{
+export var WavyBackground = function(props: {
+  children?: any;
   className?: string;
-}>;
+  containerClassName?: string;
+  colors?: string[];
+  waveWidth?: number;
+  backgroundFill?: string;
+  blur?: number;
+  speed?: "slow" | "fast";
+  waveOpacity?: number;
+  [key: string]: any;
+}) {
+  var children = props.children;
+  var className = props.className;
+  var containerClassName = props.containerClassName;
+  var colors = props.colors;
+  var waveWidth = props.waveWidth;
+  var backgroundFill = props.backgroundFill;
+  var blur = props.blur !== undefined ? props.blur : 10;
+  var speed = props.speed || "fast";
+  var waveOpacity = props.waveOpacity !== undefined ? props.waveOpacity : 0.5;
 
-/**
- * Build-safe fallback implementation.
- * The original version depended on `simplex-noise`, which isn't installed.
- * This component keeps the same public surface (children + className) and
- * renders a lightweight animated gradient background.
- */
-export function WavyBackground({ children, className }: WavyBackgroundProps) {
+  var noise = createNoise3D();
+  var wRef = useRef(0);
+  var hRef = useRef(0);
+  var ntRef = useRef(0);
+  var ctxRef = useRef<any>(null);
+  var canvasRef = useRef<HTMLCanvasElement>(null);
+  var animIdRef = useRef(0);
+
+  var getSpeed = function() {
+    if (speed === "slow") return 0.001;
+    return 0.002;
+  };
+
+  var waveColors = colors || [
+    "#38bdf8",
+    "#818cf8",
+    "#c084fc",
+    "#e879f9",
+    "#22d3ee",
+  ];
+
+  var drawWave = function(n: number) {
+    ntRef.current += getSpeed();
+    for (var i = 0; i < n; i++) {
+      ctxRef.current.beginPath();
+      ctxRef.current.lineWidth = waveWidth || 50;
+      ctxRef.current.strokeStyle = waveColors[i % waveColors.length];
+      for (var x = 0; x < wRef.current; x += 5) {
+        var y = noise(x / 800, 0.3 * i, ntRef.current) * 100;
+        ctxRef.current.lineTo(x, y + hRef.current * 0.5);
+      }
+      ctxRef.current.stroke();
+      ctxRef.current.closePath();
+    }
+  };
+
+  var render = function() {
+    ctxRef.current.fillStyle = backgroundFill || "black";
+    ctxRef.current.globalAlpha = waveOpacity || 0.5;
+    ctxRef.current.fillRect(0, 0, wRef.current, hRef.current);
+    drawWave(5);
+    animIdRef.current = requestAnimationFrame(render);
+  };
+
+  var init = function() {
+    var canvas = canvasRef.current;
+    if (!canvas) return;
+    ctxRef.current = canvas.getContext("2d");
+    wRef.current = ctxRef.current.canvas.width = window.innerWidth;
+    hRef.current = ctxRef.current.canvas.height = window.innerHeight;
+    ctxRef.current.filter = "blur(" + blur + "px)";
+    ntRef.current = 0;
+    window.onresize = function() {
+      wRef.current = ctxRef.current.canvas.width = window.innerWidth;
+      hRef.current = ctxRef.current.canvas.height = window.innerHeight;
+      ctxRef.current.filter = "blur(" + blur + "px)";
+    };
+    render();
+  };
+
+  useEffect(function() {
+    init();
+    return function() {
+      cancelAnimationFrame(animIdRef.current);
+    };
+  }, []);
+
+  var safariState = useState(false);
+  var isSafari = safariState[0];
+  var setIsSafari = safariState[1];
+  useEffect(function() {
+    setIsSafari(
+      typeof window !== "undefined" &&
+        navigator.userAgent.includes("Safari") &&
+        !navigator.userAgent.includes("Chrome")
+    );
+  }, []);
+
   return (
-    <div className={"relative overflow-hidden " + (className ?? "")}>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          background:
-            "radial-gradient(60% 60% at 20% 20%, rgba(59,130,246,0.35), transparent 60%), radial-gradient(60% 60% at 80% 30%, rgba(168,85,247,0.30), transparent 60%), radial-gradient(60% 60% at 50% 80%, rgba(34,197,94,0.22), transparent 60%)",
-          filter: "blur(24px)",
-          transform: "translate3d(0,0,0)",
-          animation: "wavy-bg-float 10s ease-in-out infinite",
-        }}
-      />
-
-      <div className="relative">{children}</div>
-
-      <style jsx>{`
-        @keyframes wavy-bg-float {
-          0% {
-            transform: translate3d(0px, 0px, 0) scale(1);
-          }
-          50% {
-            transform: translate3d(-12px, 10px, 0) scale(1.03);
-          }
-          100% {
-            transform: translate3d(0px, 0px, 0) scale(1);
-          }
-        }
-      `}</style>
+    <div
+      className={cn(
+        "h-screen flex flex-col items-center justify-center",
+        containerClassName
+      )}
+    >
+      <canvas
+        className="absolute inset-0 z-0"
+        ref={canvasRef}
+        id="canvas"
+        style={isSafari ? { filter: "blur(" + blur + "px)" } : {}}
+      ></canvas>
+      <div className={cn("relative z-10", className)}>
+        {children}
+      </div>
     </div>
   );
-}
-
-export default WavyBackground;
+};

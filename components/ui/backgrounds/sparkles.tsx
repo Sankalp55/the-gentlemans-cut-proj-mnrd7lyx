@@ -1,39 +1,13 @@
-import * as React from "react";
+"use client";
 
-export type SparklesCoreProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Optional background color */
-  background?: string;
-  /** Optional min size (kept for API compatibility) */
-  minSize?: number;
-  /** Optional max size (kept for API compatibility) */
-  maxSize?: number;
-  /** Optional particle density (kept for API compatibility) */
-  particleDensity?: number;
-  /** Optional particle color (kept for API compatibility) */
-  particleColor?: string;
-};
-
-/**
- * Lightweight, build-safe placeholder for a sparkles background.
- * Some templates expect `SparklesCore` to be exported from this module.
- */
-export function SparklesCore({
-  background,
-  style,
-  className,
-  ...props
-}: SparklesCoreProps) {
+export default function Sparkles(props: any) {
   return (
-    <div
-      aria-hidden="true"
-      className={className}
-      style={{
-        background: background ?? "transparent",
-        ...style,
-      }}
-      {...props}
-    />
+    <section className="w-full py-16 px-4 md:px-8">
+      <div className="max-w-6xl mx-auto">
+        {props.headline && <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{props.headline}</h2>}
+        {props.subheadline && <p className="text-lg text-muted-foreground mb-8 max-w-2xl">{props.subheadline}</p>}
+        {props.children}
+      </div>
+    </section>
   );
 }
-
-export default SparklesCore;

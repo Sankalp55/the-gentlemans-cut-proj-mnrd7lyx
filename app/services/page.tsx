@@ -1,192 +1,72 @@
+import Link from 'next/link'
 import { PricingTable } from '@/components/blocks/PricingTable'
-import { CTASparkles } from '@/components/blocks/CTASparkles'
+import { FAQAccordion } from '@/components/blocks/FAQAccordion'
+import { CTAVortex } from '@/components/blocks/CTAVortex'
+import { BentoGrid, BentoGridItem } from '@/components/ui/effects/BentoGrid'
 
 export default function ServicesPage() {
   return (
     <div>
-      <section className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <p className="text-sm text-muted-foreground">
-              Pricing is per service. Add-ons available.
-            </p>
-            <h1 className="mt-3 text-4xl md:text-5xl font-bold text-foreground">
-              Services built for sharp lines and clean grow-out.
+      <section className="py-16 md:py-24 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <p className="text-sm text-muted-foreground">Services & Pricing</p>
+            <h1 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              Services that respect the craft—and your time.
             </h1>
-            <p className="mt-4 text-muted-foreground">
-              Transparent pricing, premium products, and a finish that feels intentional. If you’re
-              not sure what to choose, book “Signature” and we’ll tailor the details during your
-              consultation.
+            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+              We keep pricing transparent and service timing realistic. Every haircut includes a consult,
+              clean detailing, and a finish you can recreate at home. Add-ons are available in chair when
+              time allows—just tell us your goal.
             </p>
-
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a
+              <Link
                 href="/booking"
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3 text-primary-foreground font-medium"
+                className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-5 py-3 text-sm font-medium"
               >
                 Book a Service
-              </a>
-              <a
-                href="/services#pricing"
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-foreground font-medium"
+              </Link>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-background px-5 py-3 text-sm font-medium text-foreground"
               >
-                Jump to Pricing
-              </a>
+                See Gallery
+              </Link>
+            </div>
+
+            <div className="mt-10 rounded-3xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm">
+              <h2 className="text-base font-semibold text-foreground">What’s included</h2>
+              <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <li>• Consult-first planning (face shape, growth pattern, routine)</li>
+                <li>• Clean sectioning and disciplined blending</li>
+                <li>• Neckline detail and finish</li>
+                <li>• Styling guidance (hold, sheen, and technique)</li>
+              </ul>
+              <p className="mt-4 text-xs text-muted-foreground">
+                Timing varies by hair density and service selection. If you’re unsure, book a Signature Cut
+                and add notes—we’ll tailor the details during your consult.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="services" className="py-20 md:py-28 px-4 md:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">What we do</h2>
-            <p className="mt-3 text-muted-foreground">
-              Core services with clear outcomes—no vague menus. Each appointment starts with a quick
-              consult to align on shape, maintenance, and finish.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Haircuts',
-                description:
-                  'Classic, modern, fades, tapers, and scissor work with a clean neckline finish.',
-                duration: '30–45 min',
-                bestFor: 'Fresh shape + easy maintenance',
-              },
-              {
-                title: 'Beard Grooming',
-                description:
-                  'Beard mapping, shaping, trimming, and conditioning for a natural, structured look.',
-                duration: '20–30 min',
-                bestFor: 'Defined lines without harsh edges',
-              },
-              {
-                title: 'Hair Styling',
-                description:
-                  'Blow-dry, texture work, and product selection matched to your hair type.',
-                duration: '15–30 min',
-                bestFor: 'Events + daily routine upgrade',
-              },
-              {
-                title: 'Hair Coloring',
-                description:
-                  'Gray blending, tone refresh, and subtle enhancements (consult required).',
-                duration: '60–120 min',
-                bestFor: 'Natural-looking color correction',
-              },
-              {
-                title: 'Hot Towel Shaves',
-                description:
-                  'Steam + towel + straight razor technique for a close, calm finish.',
-                duration: '30–45 min',
-                bestFor: 'Smooth shave with less irritation',
-              },
-              {
-                title: 'Scalp Treatments',
-                description:
-                  'Detox, exfoliation, and massage to reduce buildup and improve scalp comfort.',
-                duration: '30–45 min',
-                bestFor: 'Dryness, itch, or product buildup',
-              },
-            ].map((s) => (
-              <div
-                key={s.title}
-                className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="text-xl font-semibold text-foreground">{s.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{s.description}</p>
-                <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-lg border border-border bg-background/40 p-3">
-                    <p className="text-xs text-muted-foreground">Duration</p>
-                    <p className="mt-1 font-medium text-foreground">{s.duration}</p>
-                  </div>
-                  <div className="rounded-lg border border-border bg-background/40 p-3">
-                    <p className="text-xs text-muted-foreground">Best for</p>
-                    <p className="mt-1 font-medium text-foreground">{s.bestFor}</p>
-                  </div>
-                </div>
-                <a
-                  href="/booking"
-                  className="mt-6 inline-flex text-sm font-medium text-foreground underline underline-offset-4"
-                >
-                  Book this service
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing" className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <PricingTable
-            headline="Pricing"
-            subheadline="Choose a standalone service or a combo for best value. Final pricing may vary slightly for length/density or extended detail work—always confirmed before we start."
-            tiers={[
-              {
-                name: 'Essential',
-                price: '$35–$45',
-                period: 'per visit',
-                features: ['Haircut (classic or taper)', 'Neckline cleanup', 'Style finish'],
-                ctaLabel: 'Book Essential',
-                ctaHref: '/booking?service=essential',
-              },
-              {
-                name: 'Signature',
-                price: '$60–$75',
-                period: 'per visit',
-                highlighted: true,
-                features: [
-                  'Haircut (fade/scissor)',
-                  'Beard grooming',
-                  'Hot towel finish',
-                  'Product recommendation',
-                ],
-                ctaLabel: 'Book Signature',
-                ctaHref: '/booking?service=signature',
-              },
-              {
-                name: 'Ritual',
-                price: '$90–$140',
-                period: 'per visit',
-                features: [
-                  'Haircut + beard or shave',
-                  'Scalp treatment or hot towel shave',
-                  'Extended consultation',
-                  'Detail work + longer finish',
-                ],
-                ctaLabel: 'Book Ritual',
-                ctaHref: '/booking?service=ritual',
-              },
-            ]}
-          />
-
-          <div className="mt-12 rounded-xl border border-border bg-muted p-6">
-            <h3 className="text-xl font-semibold text-foreground">À la carte quick list</h3>
+          <div className="rounded-3xl border border-border bg-muted p-6 md:p-8">
+            <h3 className="text-lg font-semibold text-foreground">Popular add-ons</h3>
             <p className="mt-2 text-sm text-muted-foreground">
-              Prefer to build your own appointment? Use this list as a baseline and add notes in the
-              booking form.
+              Add these during booking or request them in chair (availability depends on schedule).
             </p>
-
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                ['Haircut (Classic)', '$35'],
-                ['Haircut (Fade / Skin Fade)', '$45'],
-                ['Beard Grooming', '$25'],
-                ['Hot Towel Shave', '$40'],
-                ['Scalp Treatment', '$45'],
-                ['Hair Styling (Add-on)', '$15'],
-                ['Gray Blending / Color (Consult)', 'From $65'],
-              ].map(([item, price]) => (
+                { t: 'Beard Grooming', d: 'Shape + line-up + conditioning • from $30' },
+                { t: 'Scalp Treatment', d: 'Exfoliation + detox mask • $35' },
+                { t: 'Hot Towel Finish', d: 'Comfort ritual + neck shave (when applicable)' },
+                { t: 'Styling Session', d: 'Learn your finish • $25' },
+              ].map((x) => (
                 <div
-                  key={item}
-                  className="flex items-center justify-between rounded-lg border border-border bg-card/70 px-4 py-3"
+                  key={x.t}
+                  className="rounded-2xl border border-border bg-card/80 backdrop-blur p-4 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <span className="text-foreground">{item}</span>
-                  <span className="font-medium text-foreground">{price}</span>
+                  <p className="font-medium text-foreground">{x.t}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{x.d}</p>
                 </div>
               ))}
             </div>
@@ -194,62 +74,138 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8 bg-muted">
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
+        <div className="max-w-7xl mx-auto">
+          <PricingTable
+            headline="Core services"
+            subheadline="Choose your level: essential, signature, or ritual."
+            tiers={[
+              {
+                name: 'Essential Cut',
+                price: '$45',
+                period: 'per visit',
+                features: [
+                  'Consult & style plan',
+                  'Precision cut + neckline cleanup',
+                  'Blow-dry & finish',
+                  '15-min buffer for on-time service',
+                ],
+                ctaLabel: 'Book Essential',
+                ctaHref: '/booking?service=essential-cut',
+              },
+              {
+                name: 'Signature Cut',
+                price: '$60',
+                period: 'per visit',
+                features: [
+                  'Everything in Essential',
+                  'Enhanced blending & texture',
+                  'Eyebrow tidy (optional)',
+                  'Product match + styling tips',
+                ],
+                ctaLabel: 'Book Signature',
+                ctaHref: '/booking?service=signature-cut',
+                highlighted: true,
+              },
+              {
+                name: 'Ritual Cut',
+                price: '$75',
+                period: 'per visit',
+                features: [
+                  'Everything in Signature',
+                  'Hot towel ritual',
+                  'Neck shave with soothing balm',
+                  'Longer consult for shape planning',
+                ],
+                ctaLabel: 'Book Ritual',
+                ctaHref: '/booking?service=ritual-cut',
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Add-ons & upgrades</h2>
-            <p className="mt-3 text-muted-foreground">
-              Dial in the details—small upgrades, big difference. Add these in your booking notes or
-              ask in the chair.
+            <p className="text-sm text-muted-foreground">Menu</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+              Grooming menu
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Mix and match—build your perfect appointment. If you’re booking multiple services, add a note
+              with your goal so we can confirm timing and pair you with the right barber.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Lineup refresh',
-                description: 'Quick edge cleanup between cuts for a sharper outline.',
-              },
-              {
-                title: 'Beard conditioning',
-                description: 'Hot towel + conditioner for softer hair and calmer skin.',
-              },
-              {
-                title: 'Texture + matte finish',
-                description: 'Product matched to density and hold preference—no greasy shine.',
-              },
-              {
-                title: 'Scalp detox boost',
-                description: 'Extra exfoliation for heavy product buildup or itchy scalp days.',
-              },
-            ].map((a) => (
-              <div
-                key={a.title}
-                className="rounded-xl border border-border bg-card/80 backdrop-blur p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="text-lg font-semibold text-foreground">{a.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{a.description}</p>
-              </div>
-            ))}
+          <div className="mt-10">
+            <BentoGrid>
+              <BentoGridItem
+                title="Beard Grooming"
+                description="Shape, line-up, bulk reduction, and beard conditioning. From $30 • 25–35 min."
+              />
+              <BentoGridItem
+                title="Hair Styling Session"
+                description="Learn your finish: blow-dry, product, and technique. $25 • 15 min add-on."
+              />
+              <BentoGridItem
+                title="Hair Coloring"
+                description="Gray blending, coverage, tone correction, and natural finishes. From $85 • consult required."
+              />
+              <BentoGridItem
+                title="Hot Towel Shave"
+                description="Classic straight-razor shave with hot towel prep. $55 • 35–45 min."
+              />
+              <BentoGridItem
+                title="Scalp Treatment"
+                description="Exfoliation + detox mask to reduce buildup and itch. $35 • 20 min add-on."
+              />
+              <BentoGridItem
+                title="Kids Cut (10 & under)"
+                description="Patient, clean cuts with a quick finish. $35 • 25 min."
+              />
+            </BentoGrid>
           </div>
         </div>
       </section>
 
-      <section className="py-20 md:py-28 px-4 md:px-8">
+      <section className="py-16 md:py-24 px-4 md:px-8 bg-muted">
         <div className="max-w-7xl mx-auto">
-          <CTASparkles
-            headline="Not sure what to book?"
-            description='Choose “Signature” and we’ll tailor the details during your consultation.'
-            ctaLabel="Book Signature"
-            ctaHref="/booking?service=signature"
+          <FAQAccordion
+            headline="Service questions"
+            subheadline="Quick answers before you book."
+            items={[
+              {
+                question: 'Do you take walk-ins?',
+                answer:
+                  'Limited walk-ins are possible, but booking is recommended to guarantee a time and barber.',
+              },
+              {
+                question: 'How should I prepare for a color service?',
+                answer:
+                  'Arrive with clean, dry hair when possible. For major changes, book a consult first so we can match tone and expectations.',
+              },
+              {
+                question: 'What’s included in a hot towel shave?',
+                answer:
+                  'Hot towel prep, straight-razor shave, soothing balm, and post-shave care guidance.',
+              },
+              {
+                question: 'Can I combine beard grooming with a haircut?',
+                answer:
+                  'Yes—select a haircut and add beard grooming in booking, or request it in chair if time allows.',
+              },
+            ]}
           />
-          <div className="mt-6 text-center">
-            <a className="text-sm text-muted-foreground underline underline-offset-4" href="/contact">
-              Ask a question instead
-            </a>
-          </div>
         </div>
       </section>
+
+      <CTAVortex
+        headline="Not sure what to choose?"
+        description="Book a Signature Cut—then we’ll tailor the details during your consult."
+        ctaLabel="Book Signature"
+        ctaHref="/booking?service=signature-cut"
+      />
     </div>
   )
 }

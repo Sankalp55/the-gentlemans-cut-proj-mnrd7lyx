@@ -2,52 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ironvale Barbers — CSS variable palette (HSL derived from blueprint hex) */
+:root {
+  /* Design tokens */
+  --radius: 0.75rem;
+
+  /* Required palette variables */
+  --background: 240 12% 5%; /* #0B0B0E */
+  --foreground: 42 33% 94%; /* #F5F1E8 */
+
+  --primary: 46 65% 53%; /* #D4AF37 */
+  --primary-foreground: 240 12% 5%; /* #0B0B0E */
+
+  --secondary: 213 15% 12%; /* #1B1F24 */
+  --secondary-foreground: 42 33% 94%; /* #F5F1E8 */
+
+  --accent: 351 64% 33%; /* #8B1E2D */
+
+  --muted: 210 22% 9%; /* #11161B */
+  --muted-foreground: 39 13% 68%; /* #B8B0A3 */
+
+  --card: 210 24% 8%; /* #0F1419 */
+  --border: 215 13% 19%; /* #2A2F36 */
+  --ring: 46 65% 53%; /* #D4AF37 */
+}
+
+/* Blueprint themeMode: dark */
+.dark {
+  --background: 240 12% 5%;
+  --foreground: 42 33% 94%;
+
+  --primary: 46 65% 53%;
+  --primary-foreground: 240 12% 5%;
+
+  --secondary: 213 15% 12%;
+  --secondary-foreground: 42 33% 94%;
+
+  --accent: 351 64% 33%;
+
+  --muted: 210 22% 9%;
+  --muted-foreground: 39 13% 68%;
+
+  --card: 210 24% 8%;
+  --border: 215 13% 19%;
+  --ring: 46 65% 53%;
+}
+
 @layer base {
-  :root {
-    /* Radius (from blueprint: 1.25rem) */
-    --radius: 1.25rem;
-
-    /* Palette (HSL derived from blueprint hex) */
-    --background: 220 19% 5%; /* #0B0D10 */
-    --foreground: 40 33% 94%; /* #F5F2EA */
-
-    --card: 218 29% 8%; /* #0F141C */
-    --border: 215 23% 21%; /* #2A3442 */
-    --ring: 44 66% 50%; /* #D4A72C */
-
-    --primary: 44 66% 50%; /* #D4A72C */
-    --primary-foreground: 220 19% 5%; /* #0B0D10 */
-
-    --secondary: 215 28% 17%; /* #1F2937 */
-    --secondary-foreground: 40 33% 94%; /* #F5F2EA */
-
-    --accent: 352 61% 56%; /* #D1495B */
-
-    --muted: 218 24% 10%; /* #131820 */
-    --muted-foreground: 216 18% 76%; /* #B9C2CF */
-  }
-
-  /* Blueprint themeMode: dark (default to dark variables) */
-  .dark {
-    --background: 220 19% 5%;
-    --foreground: 40 33% 94%;
-
-    --card: 218 29% 8%;
-    --border: 215 23% 21%;
-    --ring: 44 66% 50%;
-
-    --primary: 44 66% 50%;
-    --primary-foreground: 220 19% 5%;
-
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 40 33% 94%;
-
-    --accent: 352 61% 56%;
-
-    --muted: 218 24% 10%;
-    --muted-foreground: 216 18% 76%;
-  }
-
   * {
     @apply border-border;
   }
@@ -58,6 +59,11 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Better default focus visibility */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
